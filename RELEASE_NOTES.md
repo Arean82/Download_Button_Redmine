@@ -6,7 +6,10 @@ This release modernizes the legacy **Download Button** plugin (v0.1.1) for **Red
 
 ### Highlights
 - Drop-in compatibility with Redmine 6+ and 7+.
-- Modern Rails conventions (`Module#prepend`, strong parameters, versioned migrations, parameterized queries).
+- Global plugin settings page (`Administration > Plugins > Download button > Configure`).
+- Modern CSS/SVG download button with Light/Dark/Auto theme support.
+- File size, upload date, download counter, SHA256 checksum, previous releases dropdown, and open-version fallback.
+- Integrated **Download all attachments as ZIP** for issues with `@issue.visible?` authorization, duplicate filename handling, safe temp-file cleanup, and selectable Green/Blue/Dark button images.
 - Removed obsolete ChiliProject, Redmine 1.x, and Prototype.js code.
 - Added complete project documentation.
 

@@ -13,11 +13,13 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 - Ruby 3.3 or newer
 
 ## Features
-- **Sidebar Download Button**: Displays on Project Overview, Activity, Wiki, and Versions/Roadmap pages
-- **Automatic File Detection**: Picks the latest attachment from the project's most recent **closed** version
+- **Global Plugin Settings**: Enable/disable globally, pick button style (`Modern` CSS/SVG or `Classic`), theme mode (`Auto` / `Light` / `Dark`), and toggle sidebar pages (Overview, Activity, Wiki, Versions/Roadmap)
+- **Sidebar Download Button**: Modern CSS/SVG button with dark mode support, optional file size/date, download counter, SHA256 checksum, and zero-JS previous releases dropdown
+- **Automatic File Detection**: Picks the latest attachment from the project's most recent **closed** version (with optional fallback to open versions)
 - **Manual Pinning or External URL**: Pin a specific attached file or link to any `http://` / `https://` URL (GitHub Releases, S3, CDN, etc.)
 - **Customizable Label & Package Name**: Override button text, package name, and version suffix per project with live preview
-- **Wiki Macro (`{{download}}`)**: Embed a download button inside any Wiki page with optional overrides
+- **Wiki Macro (`{{download}}`)**: Embed a download button inside any Wiki page with optional `platform` variants (e.g., Linux, Windows, macOS)
+- **Issue Attachments ZIP Download**: Download all attachments on an issue as a single ZIP with permission checks (`@issue.visible?`), duplicate filename handling, temp-file cleanup, and selectable **Green / Blue / Dark** button images or text link
 - **Upload & Delete Warnings**: Alerts users when uploading to an open/unversioned file area or when a pinned file is deleted/superseded
 - **Permission-Controlled**: Dedicated `Manage download button` project permission
 - **Zero Core Edits**: Uses standard `Module#prepend` patches — safe for Redmine upgrades
@@ -39,6 +41,24 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 4. Verify under **Administration > Plugins** that **Download button** (`0.2.0`) is listed.
 
 ## Configuration
+
+### Global Plugin Settings
+Go to **Administration > Plugins > Download button > Configure**:
+- **Enable download button globally**: Turn the button on/off across all projects
+- **Default button label**: Fallback label when a project does not set a custom one
+- **Button style**: `Modern (CSS/SVG)` or `Classic (legacy image)`
+- **Theme mode**: `Auto (Follow System)`, `Light`, or `Dark`
+- **Show button in sidebar on**: Toggle Overview, Activity, Wiki, and Versions / Roadmap
+- **Additional features**:
+  - Show file size & upload date
+  - Show download counter
+  - Show SHA256 checksum
+  - Show previous releases dropdown
+  - Fallback to open versions if no closed version exists
+  - Enable **"Download all attachments as ZIP"** on issues
+  - **Issue ZIP button style**: `Image: Green`, `Image: Blue`, `Image: Dark`, or `Text link`
+
+### Per-Project Settings
 1. **Grant Permission**: Go to **Administration > Roles and permissions**, pick a role (e.g. *Manager*), check **Manage download button** under **Project**, and click **Save**.
 2. **Prepare a Closed Version**: Create a version in **Project > Settings > Versions**, upload a release file to it under **Files**, and set the version status to **Closed**.
 3. **Customize the Button**: Go to **Project > Settings > Download** to configure:
@@ -66,6 +86,7 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 | `label` | `label=Download Now` | Custom button label (max 30 chars) |
 | `package` | `package=My Tool` | Custom package name (max 30 chars) |
 | `include_version` | `include_version=true` | Show/hide version suffix |
+| `platform` | `platform=Linux` | Append platform label for multi-variant buttons |
 
 ## Development
 - Model: `app/models/download_button.rb`
