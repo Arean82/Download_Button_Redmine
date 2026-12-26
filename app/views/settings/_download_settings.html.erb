@@ -1,0 +1,86 @@
+<div class="box tabular settings">
+  <p>
+    <label for="settings_global_enabled"><%= l(:setting_global_enabled, default: 'Enable download button globally') %></label>
+    <%= hidden_field_tag 'settings[global_enabled]', '0' %>
+    <%= check_box_tag 'settings[global_enabled]', '1', @settings['global_enabled'].to_s != '0', id: 'settings_global_enabled' %>
+  </p>
+
+  <p>
+    <label for="settings_default_label"><%= l(:setting_default_label, default: 'Default button label') %></label>
+    <%= text_field_tag 'settings[default_label]', @settings['default_label'].presence || 'Download', size: 30, id: 'settings_default_label' %>
+  </p>
+
+  <p>
+    <label for="settings_button_style"><%= l(:setting_button_style, default: 'Button style') %></label>
+    <%= select_tag 'settings[button_style]',
+                   options_for_select([
+                     ['Modern (CSS/SVG)', 'modern'],
+                     ['Classic (legacy image)', 'classic']
+                   ], @settings['button_style'].presence || 'modern'),
+                   id: 'settings_button_style' %>
+  </p>
+
+  <p>
+    <label for="settings_theme_mode"><%= l(:setting_theme_mode, default: 'Theme mode') %></label>
+    <%= select_tag 'settings[theme_mode]',
+                   options_for_select([
+                     ['Auto (Follow System)', 'auto'],
+                     ['Light', 'light'],
+                     ['Dark', 'dark']
+                   ], @settings['theme_mode'].presence || 'auto'),
+                   id: 'settings_theme_mode' %>
+  </p>
+
+  <fieldset class="box tabular">
+    <legend><%= l(:label_display_pages, default: 'Show button in sidebar on') %></legend>
+    <p>
+      <label for="settings_show_on_overview">Overview</label>
+      <%= hidden_field_tag 'settings[show_on_overview]', '0' %>
+      <%= check_box_tag 'settings[show_on_overview]', '1', @settings['show_on_overview'].to_s != '0', id: 'settings_show_on_overview' %>
+    </p>
+    <p>
+      <label for="settings_show_on_activity">Activity</label>
+      <%= hidden_field_tag 'settings[show_on_activity]', '0' %>
+      <%= check_box_tag 'settings[show_on_activity]', '1', @settings['show_on_activity'].to_s != '0', id: 'settings_show_on_activity' %>
+    </p>
+    <p>
+      <label for="settings_show_on_wiki">Wiki</label>
+      <%= hidden_field_tag 'settings[show_on_wiki]', '0' %>
+      <%= check_box_tag 'settings[show_on_wiki]', '1', @settings['show_on_wiki'].to_s != '0', id: 'settings_show_on_wiki' %>
+    </p>
+    <p>
+      <label for="settings_show_on_versions">Versions / Roadmap</label>
+      <%= hidden_field_tag 'settings[show_on_versions]', '0' %>
+      <%= check_box_tag 'settings[show_on_versions]', '1', @settings['show_on_versions'].to_s != '0', id: 'settings_show_on_versions' %>
+    </p>
+  </fieldset>
+
+  <fieldset class="box tabular">
+    <legend><%= l(:label_extra_features, default: 'Additional features') %></legend>
+    <p>
+      <label for="settings_show_file_meta">Show file size &amp; upload date</label>
+      <%= hidden_field_tag 'settings[show_file_meta]', '0' %>
+      <%= check_box_tag 'settings[show_file_meta]', '1', @settings['show_file_meta'].to_s == '1', id: 'settings_show_file_meta' %>
+    </p>
+    <p>
+      <label for="settings_show_counter">Show download counter</label>
+      <%= hidden_field_tag 'settings[show_counter]', '0' %>
+      <%= check_box_tag 'settings[show_counter]', '1', @settings['show_counter'].to_s == '1', id: 'settings_show_counter' %>
+    </p>
+    <p>
+      <label for="settings_show_checksum">Show SHA256 checksum</label>
+      <%= hidden_field_tag 'settings[show_checksum]', '0' %>
+      <%= check_box_tag 'settings[show_checksum]', '1', @settings['show_checksum'].to_s == '1', id: 'settings_show_checksum' %>
+    </p>
+    <p>
+      <label for="settings_show_releases_dropdown">Show previous releases dropdown</label>
+      <%= hidden_field_tag 'settings[show_releases_dropdown]', '0' %>
+      <%= check_box_tag 'settings[show_releases_dropdown]', '1', @settings['show_releases_dropdown'].to_s == '1', id: 'settings_show_releases_dropdown' %>
+    </p>
+    <p>
+      <label for="settings_fallback_open_versions">Fallback to open versions if no closed version exists</label>
+      <%= hidden_field_tag 'settings[fallback_open_versions]', '0' %>
+      <%= check_box_tag 'settings[fallback_open_versions]', '1', @settings['fallback_open_versions'].to_s == '1', id: 'settings_fallback_open_versions' %>
+    </p>
+  </fieldset>
+</div>

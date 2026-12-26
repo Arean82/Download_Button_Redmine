@@ -1,16 +1,14 @@
-<% if project.present? && project.versions.any? %>
-  <% download = DownloadButton.find_by_project_id(project.id) %>
+<% settings = download_settings %>
+<% if settings['global_enabled'].to_s != '0' && project.present? && project.versions.any? %>
+  <% download = DownloadButton.find_by(project_id: project.id) %>
   <% unless download && download.disabled? %>
-    <% if controller.class.name == 'ProjectsController' ||
-          controller.class.name == 'ActivitiesController' ||
-          controller.class.name == 'WikiController' %>
+    <% ctrl = controller.class.name %>
+    <% if (ctrl == 'ProjectsController' && settings['show_on_overview'].to_s != '0') ||
+          (ctrl == 'ActivitiesController' && settings['show_on_activity'].to_s != '0') ||
+          (ctrl == 'WikiController' && settings['show_on_wiki'].to_s != '0') %>
       <p><%= download_button(project, download) %></p>
-    <% elsif controller.class.name == 'VersionsController' %>
-      <% if params[:action] && params[:action] == 'show' %>
-        <% if version = Version.find_by_id(params[:id]) %>
-          <!-- render(:partial => 'download/version', :locals => { :version => version }) -->
-        <% end %>
-      <% else %>
+    <% elsif ctrl == 'VersionsController' && settings['show_on_versions'].to_s != '0' %>
+      <% unless params[:action] == 'show' %>
         <p><%= download_button(project, download) %></p>
       <% end %>
     <% end %>

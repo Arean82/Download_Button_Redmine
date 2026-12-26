@@ -42,3 +42,117 @@ a.download .version {
 #content .wiki a.download {
     margin: 0.25em 1em;
 }
+
+/* Modern CSS/SVG Download Button & Theme Support (v0.2.0) */
+.download-btn-wrapper {
+  --dl-bg: #1f7a3e;
+  --dl-bg-hover: #196432;
+  --dl-fg: #ffffff;
+  --dl-meta: #555555;
+  --dl-surface: #f7f7f7;
+  --dl-border: #dcdcdc;
+  display: inline-block;
+  margin: 4px 0;
+  max-width: 100%;
+}
+
+.download-btn-wrapper.download-theme-dark {
+  --dl-bg: #2ea043;
+  --dl-bg-hover: #3fb950;
+  --dl-fg: #ffffff;
+  --dl-meta: #b0b8c1;
+  --dl-surface: #1f242c;
+  --dl-border: #3b434f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .download-btn-wrapper.download-theme-auto {
+    --dl-bg: #2ea043;
+    --dl-bg-hover: #3fb950;
+    --dl-fg: #ffffff;
+    --dl-meta: #b0b8c1;
+    --dl-surface: #1f242c;
+    --dl-border: #3b434f;
+  }
+}
+
+.download-btn-modern {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--dl-bg);
+  color: var(--dl-fg) !important;
+  border-radius: 6px;
+  text-decoration: none !important;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.download-btn-modern:hover {
+  background: var(--dl-bg-hover);
+  color: var(--dl-fg) !important;
+}
+
+.download-btn-modern.old-version {
+  --dl-bg: #6e7781;
+  --dl-bg-hover: #57606a;
+}
+
+.download-btn-icon {
+  flex-shrink: 0;
+}
+
+.download-btn-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.download-btn-label {
+  font-size: 14px;
+}
+
+.download-btn-package {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.download-btn-meta {
+  font-size: 11px;
+  color: var(--dl-meta);
+  margin-top: 4px;
+}
+
+.download-btn-checksum {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+.download-btn-checksum code {
+  background: var(--dl-surface);
+  border: 1px solid var(--dl-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--dl-meta);
+}
+
+.download-btn-releases {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.download-btn-releases summary {
+  cursor: pointer;
+  color: var(--dl-meta);
+}
+
+.download-btn-releases ul {
+  margin: 4px 0 0;
+  padding: 6px 10px 6px 22px;
+  background: var(--dl-surface);
+  border: 1px solid var(--dl-border);
+  border-radius: 4px;
+}

@@ -35,6 +35,22 @@ Redmine::Plugin.register :download do
     version '0.2.0'
     requires_redmine version_or_higher: '6.0.0'
 
+    settings default: {
+      'global_enabled'         => '1',
+      'default_label'          => 'Download',
+      'button_style'           => 'modern',
+      'theme_mode'             => 'auto',
+      'show_on_overview'       => '1',
+      'show_on_activity'       => '1',
+      'show_on_wiki'           => '1',
+      'show_on_versions'       => '1',
+      'show_file_meta'         => '1',
+      'show_counter'           => '1',
+      'show_checksum'          => '0',
+      'show_releases_dropdown' => '1',
+      'fallback_open_versions' => '0'
+    }, partial: 'settings/download_settings'
+
     permission :manage_download_button, { projects: :settings, download: :edit }, require: :member
 end
 

@@ -1,8 +1,68 @@
-<% css_classes = style.blank? ? "download" : "download #{style}" %>
-<% css_styles = align && (align.downcase == 'left' || align.downcase == 'right') ? " style=\"float: #{align};\"" : "" %>
-<a href="<%= h(link) %>" class="<%= h(css_classes) %>"<%= css_styles %>>
-  <span class="icon-download">
-    <%= h(label) %>
-    <span class="version"><%= h(package) %></span>
-  </span>
-</a>
+<%
+  settings ||= (Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {})
+  attachment ||= nil
+  older_versions ||= []
+  button_style = settings['button_style'].presence || 'modern'
+  theme_mode = settings['theme_mode'].presence || 'auto'
+  css_classes = style.blank? ? "download" : "download #{style}"
+  float_style = align && (align.downcase == 'left' || align.downcase == 'right') ? "float: #{align};" : ""
+%>
+<% if button_style == 'classic' %>
+  <a href="<%= h(link) %>" class="<%= h(css_classes) %>"<%= " style=\"#{h(float_style)}\"".html_safe if float_style.present? %>>
+    <span class="icon-download">
+      <%= h(label) %>
+      <span class="version"><%= h(package) %></span>
+    </span>
+  </a>
+<% else %>
+  <div class="download-btn-wrapper download-theme-<%= h(theme_mode) %>"<%= " style=\"#{h(float_style)}\"".html_safe if float_style.present? %>>
+    <a href="<%= h(link) %>" class="download-btn-modern <%= h(style) %>">
+      <svg class="download-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span class="download-btn-text">
+        <span class="download-btn-label"><%= h(label) %></span>
+        <span class="download-btn-package"><%= h(package) %></span>
+      </span>
+    </a>
+
+    <% if attachment && (settings['show_file_meta'].to_s == '1' || settings['show_counter'].to_s == '1') %>
+      <div class="download-btn-meta">
+        <% if settings['show_file_meta'].to_s == '1' %>
+          <span><%= number_to_human_size(attachment.filesize) %></span>
+          <% if attachment.created_on %>
+            <span>&middot; <%= format_date(attachment.created_on) %></span>
+          <% end %>
+        <% end %>
+        <% if settings['show_counter'].to_s == '1' %>
+          <span class="download-btn-count">&middot; <%= attachment.downloads %> downloads</span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if attachment && settings['show_checksum'].to_s == '1' && attachment.respond_to?(:digest) && attachment.digest.present? %>
+      <div class="download-btn-checksum" title="<%= h(attachment.digest) %>">
+        <code>SHA256: <%= h(attachment.digest[0, 12]) %>&hellip;</code>
+      </div>
+    <% end %>
+
+    <% if older_versions.any? && settings['show_releases_dropdown'].to_s == '1' %>
+      <details class="download-btn-releases">
+        <summary>Previous releases (<%= older_versions.size %>)</summary>
+        <ul>
+          <% older_versions.each do |ver| %>
+            <% att = ver.attachments.last %>
+            <% next unless att %>
+            <li>
+              <a href="<%= h(url_for(controller: 'attachments', action: 'download', id: att, filename: att.filename)) %>">
+                <%= h(ver.name) %> <small>(<%= h(att.filename) %>)</small>
+              </a>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+  </div>
+<% end %>
