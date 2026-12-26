@@ -1,117 +1,3 @@
-<style>
-  .tabular .dl-settings label,
-  .dl-settings label {
-    float: none !important;
-    width: auto !important;
-    margin-left: 0 !important;
-    text-align: left !important;
-    font-weight: normal !important;
-  }
-  .tabular .dl-settings p,
-  .dl-settings p {
-    padding-left: 0 !important;
-  }
-  .dl-settings {
-    max-width: 860px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .dl-card {
-    background: var(--color-background, #ffffff);
-    border: 1px solid #d0d7de;
-    border-radius: 10px;
-    padding: 18px 20px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  }
-  .dl-card h3 {
-    margin: 0 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #eaeef2;
-    font-size: 14px;
-    font-weight: 600;
-    color: #24292f;
-  }
-  .dl-row {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .dl-row:last-child {
-    margin-bottom: 0;
-  }
-  .dl-row-label {
-    font-weight: 600;
-    font-size: 13px;
-    color: #24292f;
-  }
-  .dl-check-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 18px;
-  }
-  .dl-check-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    cursor: pointer;
-    margin: 0;
-  }
-  .dl-preview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 8px;
-  }
-  .dl-preview-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 16px 12px;
-    border: 2px solid #d0d7de;
-    border-radius: 10px;
-    cursor: pointer;
-    background: #fafbfc;
-    transition: border-color 0.15s ease, background 0.15s ease;
-    margin: 0;
-    min-height: 112px;
-  }
-  .dl-preview-card:hover {
-    border-color: #8c959f;
-    background: #f3f4f6;
-  }
-  .dl-preview-card:has(input:checked) {
-    border-color: #0969da;
-    background: #f0f7ff;
-  }
-  .dl-preview-title {
-    font-size: 12px;
-    font-weight: 600;
-    color: #57606a;
-  }
-  .dl-sample-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-  .dl-sample-img {
-    height: 44px;
-    width: auto;
-    max-width: 100%;
-    border-radius: 6px;
-    display: block;
-  }
-</style>
-
 <div class="dl-settings">
   <div class="dl-card">
     <h3>General</h3>
@@ -173,7 +59,7 @@
       <% end %>
       <label class="dl-preview-card">
         <%= radio_button_tag 'settings[button_style]', 'classic', current_btn_style == 'classic' %>
-        <%= image_tag 'button.png', plugin: 'download', alt: 'Classic Download button', class: 'dl-sample-img' %>
+        <%= image_tag 'button.png', plugin: 'download_button', alt: 'Classic Download button', class: 'dl-sample-img' %>
         <span class="dl-preview-title">Classic (legacy)</span>
       </label>
     </div>
@@ -247,17 +133,17 @@
     <div class="dl-preview-grid">
       <label class="dl-preview-card">
         <%= radio_button_tag 'settings[issue_zip_style]', 'image_green', current_zip_style == 'image_green' %>
-        <%= image_tag 'zip_btn_green.jpg', plugin: 'download', alt: 'Green ZIP button', class: 'dl-sample-img' %>
+        <%= image_tag 'zip_btn_green.jpg', plugin: 'download_button', alt: 'Green ZIP button', class: 'dl-sample-img' %>
         <span class="dl-preview-title">Image: Green</span>
       </label>
       <label class="dl-preview-card">
         <%= radio_button_tag 'settings[issue_zip_style]', 'image_blue', current_zip_style == 'image_blue' %>
-        <%= image_tag 'zip_btn_blue.jpg', plugin: 'download', alt: 'Blue ZIP button', class: 'dl-sample-img' %>
+        <%= image_tag 'zip_btn_blue.jpg', plugin: 'download_button', alt: 'Blue ZIP button', class: 'dl-sample-img' %>
         <span class="dl-preview-title">Image: Blue</span>
       </label>
       <label class="dl-preview-card">
         <%= radio_button_tag 'settings[issue_zip_style]', 'image_dark', current_zip_style == 'image_dark' %>
-        <%= image_tag 'zip_btn_dark.jpg', plugin: 'download', alt: 'Dark ZIP button', class: 'dl-sample-img' %>
+        <%= image_tag 'zip_btn_dark.jpg', plugin: 'download_button', alt: 'Dark ZIP button', class: 'dl-sample-img' %>
         <span class="dl-preview-title">Image: Dark</span>
       </label>
       <label class="dl-preview-card">
@@ -278,3 +164,16 @@
     </div>
   </div>
 </div>
+
+<%= javascript_tag do %>
+  (function() {
+    var sel = document.getElementById('settings_theme_mode');
+    var root = document.querySelector('.dl-settings');
+    if (!sel || !root) return;
+    function applyTheme() {
+      root.setAttribute('data-theme', sel.value);
+    }
+    sel.addEventListener('change', applyTheme);
+    applyTheme();
+  })();
+<% end %>

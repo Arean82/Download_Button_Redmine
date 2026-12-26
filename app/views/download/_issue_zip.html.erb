@@ -1,5 +1,5 @@
 <%
-  settings = Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {}
+  settings = Setting.respond_to?(:plugin_download_button) && Setting.plugin_download_button.is_a?(Hash) ? Setting.plugin_download_button : {}
   zip_style = settings['issue_zip_style'].presence || 'image_green'
   image_map = {
     'image_green' => 'zip_btn_green.jpg',
@@ -11,7 +11,7 @@
   <div class="download-issue-zip" style="margin: 8px 0;">
     <% if image_map.key?(zip_style) %>
       <%= link_to image_tag(image_map[zip_style],
-                            plugin: 'download',
+                            plugin: 'download_button',
                             alt: "Download all attachments as ZIP (#{@issue.attachments.size})",
                             style: 'max-height: 48px; border-radius: 6px; vertical-align: middle;'),
                   download_issue_attachments_path(@issue),

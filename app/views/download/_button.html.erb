@@ -1,5 +1,5 @@
 <%
-  settings ||= (Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {})
+  settings ||= (Setting.respond_to?(:plugin_download_button) && Setting.plugin_download_button.is_a?(Hash) ? Setting.plugin_download_button : {})
   attachment ||= nil
   older_versions ||= []
   button_style = settings['button_style'].presence || 'modern'

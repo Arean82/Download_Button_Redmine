@@ -21,7 +21,7 @@ class DownloadController < ApplicationController
     end
 
     def issue_attachments
-        settings = Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {}
+        settings = Setting.respond_to?(:plugin_download_button) && Setting.plugin_download_button.is_a?(Hash) ? Setting.plugin_download_button : {}
         return render_404 if settings['enable_issue_zip'].to_s == '0'
 
         attachments = @issue.attachments.select { |att| att.readable? && File.exist?(att.diskfile) }

@@ -26,13 +26,13 @@ Rails.configuration.to_prepare do
     end
 end
 
-Redmine::Plugin.register :download do
+Redmine::Plugin.register :download_button do
     name 'Download button'
     author 'Arean Narrayan (originally by Andriy Lesyuk)'
     author_url 'https://github.com/Arean82'
     description 'Adds Download button to projects.'
     url 'https://github.com/Arean82/Download_Button_Redmine'
-    version '0.2.0'
+    version '1.0.0'
     requires_redmine version_or_higher: '6.0.0'
 
     settings default: {

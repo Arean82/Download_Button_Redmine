@@ -1,7 +1,7 @@
 module DownloadHelper
 
     def download_settings
-        Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {}
+        Setting.respond_to?(:plugin_download_button) && Setting.plugin_download_button.is_a?(Hash) ? Setting.plugin_download_button : {}
     end
 
     def download_button(project, download = nil, options = {})

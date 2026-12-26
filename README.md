@@ -28,7 +28,7 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 1. Clone into your Redmine `plugins/` directory as `download`:
    ```bash
    cd $REDMINE_HOME     # your Redmine home directory (or cd /path/to/redmine )
-   git clone https://github.com/Arean82/Download_Button_Redmine.git plugins/download
+   git clone https://github.com/Arean82/Download_Button_Redmine.git plugins/download_button
    ```
 2. Run the plugin migration:
    ```bash
@@ -38,7 +38,7 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
    ```bash
    touch tmp/restart.txt
    ```
-4. Verify under **Administration > Plugins** that **Download button** (`0.2.0`) is listed.
+4. Verify under **Administration > Plugins** that **Download button** (`1.0.0`) is listed.
 
 ## Configuration
 

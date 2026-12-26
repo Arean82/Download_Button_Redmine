@@ -5,12 +5,12 @@ class DownloadHook < Redmine::Hook::ViewListener
     include DownloadHelper
 
     def view_layouts_base_html_head(context = {})
-        styles = stylesheet_link_tag('download', plugin: 'download')
+        styles = stylesheet_link_tag('download', plugin: 'download_button')
         if File.exist?(File.join(__dir__, "../assets/stylesheets/#{Setting.ui_theme}.css"))
-            styles << stylesheet_link_tag(Setting.ui_theme, plugin: 'download')
+            styles << stylesheet_link_tag(Setting.ui_theme, plugin: 'download_button')
         end
         if File.exist?(File.join(__dir__, '../assets/stylesheets/custom.css'))
-            styles << stylesheet_link_tag('custom', plugin: 'download')
+            styles << stylesheet_link_tag('custom', plugin: 'download_button')
         end
         styles
     end
