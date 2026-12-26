@@ -1,6 +1,8 @@
+require 'zip'
+
 class DownloadController < ApplicationController
-    before_action :find_project
-    before_action :find_download_button
+    before_action :find_project, :find_download_button, only: [:edit]
+    before_action :find_issue_for_zip, only: [:issue_attachments]
 
     def edit
         if request.post?
@@ -15,6 +17,38 @@ class DownloadController < ApplicationController
                 @download = DownloadButton.new(download_params.merge(project: @project))
                 @download.save
             end
+        end
+    end
+
+    def issue_attachments
+        settings = Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {}
+        return render_404 if settings['enable_issue_zip'].to_s == '0'
+
+        attachments = @issue.attachments.select { |att| att.readable? && File.exist?(att.diskfile) }
+        if attachments.empty?
+            redirect_to issue_path(@issue), alert: 'No attachments available to download.'
+            return
+        end
+
+        zip_file = Tempfile.new(["issue_#{@issue.id}_attachments", '.zip'], binmode: true)
+        begin
+            used_names = {}
+            Zip::OutputStream.open(zip_file.path) do |zos|
+                attachments.each do |att|
+                    entry_name = unique_zip_entry_name(att.filename.to_s, used_names)
+                    zos.put_next_entry(entry_name)
+                    File.open(att.diskfile, 'rb') { |f| IO.copy_stream(f, zos) }
+                end
+            end
+
+            data = File.binread(zip_file.path)
+            send_data data,
+                      filename: "issue_#{@issue.id}_attachments.zip",
+                      type: 'application/zip',
+                      disposition: 'attachment'
+        ensure
+            zip_file.close
+            zip_file.unlink
         end
     end
 
@@ -33,6 +67,29 @@ private
 
     def find_download_button
         @download = DownloadButton.find_by(project_id: @project.id)
+    end
+
+    def find_issue_for_zip
+        @issue = Issue.find(params[:id])
+        return render_403 unless @issue.visible?
+        @project = @issue.project
+    rescue ActiveRecord::RecordNotFound
+        render_404
+    end
+
+    def unique_zip_entry_name(filename, used_names)
+        safe = File.basename(filename.to_s)
+        safe = 'attachment' if safe.blank?
+        return safe.tap { |n| used_names[n] = true } unless used_names.key?(safe)
+
+        ext = File.extname(safe)
+        base = ext.empty? ? safe : safe[0, safe.length - ext.length]
+        counter = 1
+        loop do
+            candidate = "#{base}_#{counter}#{ext}"
+            return candidate.tap { |n| used_names[n] = true } unless used_names.key?(candidate)
+            counter += 1
+        end
     end
 
 end

@@ -48,7 +48,9 @@ Redmine::Plugin.register :download do
       'show_counter'           => '1',
       'show_checksum'          => '0',
       'show_releases_dropdown' => '1',
-      'fallback_open_versions' => '0'
+      'fallback_open_versions' => '0',
+      'enable_issue_zip'       => '1',
+      'issue_zip_style'        => 'image_green'
     }, partial: 'settings/download_settings'
 
     permission :manage_download_button, { projects: :settings, download: :edit }, require: :member

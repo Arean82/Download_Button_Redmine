@@ -82,5 +82,21 @@
       <%= hidden_field_tag 'settings[fallback_open_versions]', '0' %>
       <%= check_box_tag 'settings[fallback_open_versions]', '1', @settings['fallback_open_versions'].to_s == '1', id: 'settings_fallback_open_versions' %>
     </p>
+    <p>
+      <label for="settings_enable_issue_zip">Enable "Download all attachments as ZIP" on issues</label>
+      <%= hidden_field_tag 'settings[enable_issue_zip]', '0' %>
+      <%= check_box_tag 'settings[enable_issue_zip]', '1', @settings['enable_issue_zip'].to_s != '0', id: 'settings_enable_issue_zip' %>
+    </p>
+    <p>
+      <label for="settings_issue_zip_style">Issue ZIP button style</label>
+      <%= select_tag 'settings[issue_zip_style]',
+                     options_for_select([
+                       ['Image: Green (Download All as ZIP)', 'image_green'],
+                       ['Image: Blue (Download ZIP)', 'image_blue'],
+                       ['Image: Dark (Download All (ZIP))', 'image_dark'],
+                       ['Text link', 'text']
+                     ], @settings['issue_zip_style'].presence || 'image_green'),
+                     id: 'settings_issue_zip_style' %>
+    </p>
   </fieldset>
 </div>

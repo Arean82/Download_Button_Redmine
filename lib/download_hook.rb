@@ -17,6 +17,7 @@ class DownloadHook < Redmine::Hook::ViewListener
 
     render_on :view_layouts_base_content, partial: 'download/warning'
     render_on :view_layouts_base_sidebar, partial: 'download/sidebar'
+    render_on :view_issues_show_details_bottom, partial: 'download/issue_zip'
 
     # render_on :view_projects_roadmap_version_bottom, partial: 'download/version'
 
