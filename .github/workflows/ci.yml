@@ -17,3 +17,140 @@ jobs:
       - name: Check Ruby syntax
         run: |
           find . -name '*.rb' -not -path './.git/*' -exec ruby -c {} +
+
+  test-sqlite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      - uses: actions/checkout@v4
+        with:
+          repository: redmine/redmine
+          ref: 6.0-stable
+          path: redmine
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          working-directory: redmine
+          bundler-cache: false
+      - name: Install plugin & run tests (SQLite3)
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+          SECRET_KEY_BASE: ci-secret-key-base
+        run: |
+          cp -r ../plugin plugins/download_button
+          cat > config/database.yml <<'EOF'
+          test:
+            adapter: sqlite3
+            database: db/test.sqlite3
+          EOF
+          echo "gem 'rubyzip'" >> Gemfile.local
+          bundle install --jobs 4 --retry 3
+          bundle exec rake db:migrate
+          bundle exec rake redmine:plugins:migrate
+          bundle exec rake redmine:plugins:test NAME=download_button
+
+  test-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: redmine
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: redmine_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      - uses: actions/checkout@v4
+        with:
+          repository: redmine/redmine
+          ref: 6.0-stable
+          path: redmine
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          working-directory: redmine
+          bundler-cache: false
+      - name: Install plugin & run tests (PostgreSQL)
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+          SECRET_KEY_BASE: ci-secret-key-base
+        run: |
+          cp -r ../plugin plugins/download_button
+          cat > config/database.yml <<'EOF'
+          test:
+            adapter: postgresql
+            host: 127.0.0.1
+            database: redmine_test
+            username: redmine
+            password: password
+            encoding: utf8
+          EOF
+          echo "gem 'rubyzip'" >> Gemfile.local
+          bundle install --jobs 4 --retry 3
+          bundle exec rake db:migrate
+          bundle exec rake redmine:plugins:migrate
+          bundle exec rake redmine:plugins:test NAME=download_button
+
+  test-mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: password
+          MYSQL_DATABASE: redmine_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -ppassword"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      - uses: actions/checkout@v4
+        with:
+          repository: redmine/redmine
+          ref: 6.0-stable
+          path: redmine
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          working-directory: redmine
+          bundler-cache: false
+      - name: Install plugin & run tests (MySQL)
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+          SECRET_KEY_BASE: ci-secret-key-base
+        run: |
+          cp -r ../plugin plugins/download_button
+          cat > config/database.yml <<'EOF'
+          test:
+            adapter: mysql2
+            host: 127.0.0.1
+            database: redmine_test
+            username: root
+            password: password
+            encoding: utf8mb4
+          EOF
+          echo "gem 'rubyzip'" >> Gemfile.local
+          bundle install --jobs 4 --retry 3
+          bundle exec rake db:migrate
+          bundle exec rake redmine:plugins:migrate
+          bundle exec rake redmine:plugins:test NAME=download_button

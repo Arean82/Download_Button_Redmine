@@ -98,6 +98,8 @@ Go to **Administration > Plugins > Download button > Configure**:
 - Migration: `db/migrate/001_create_download_buttons.rb`
 - Routes: `config/routes.rb`
 - Assets: `assets/stylesheets/download.css`, `assets/javascripts/download_jquery.js`
+- Tests: `test/unit/download_button_test.rb`, `test/functional/download_controller_test.rb` — run with `bundle exec rake redmine:plugins:test NAME=download_button`
+- CI: `.github/workflows/ci.yml` runs Ruby syntax checks and the plugin test suite against Redmine `6.0-stable`
 
 ## Compatibility
 | Redmine | Supported |

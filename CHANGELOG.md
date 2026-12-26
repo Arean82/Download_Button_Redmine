@@ -12,6 +12,7 @@ All notable changes to this project will be documented in this file.
 - `platform` option in the `{{download}}` Wiki macro for multi-variant buttons.
 - Integrated **"Download all attachments as ZIP"** for issues (`GET /issues/:id/download_attachments`) with `@issue.visible?` authorization, duplicate filename handling, safe `Tempfile` cleanup, and selectable Green/Blue/Dark button images or text link.
 - Added Redmine REST API support (`accept_api_auth :edit, :issue_attachments` and JSON response on `POST /projects/:id/download.json`).
+- Added GitHub Actions CI workflow (`.github/workflows/ci.yml`) running Ruby syntax checks and plugin tests against Redmine `6.0-stable`.
 - Strong parameters (`download_params`) in `DownloadController`.
 - Complete documentation suite (`README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `CONTRIBUTING.md`, `SECURITY.md`).
 
