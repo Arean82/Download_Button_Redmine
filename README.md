@@ -83,7 +83,10 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 | 7.0+ | ✅ |
 
 ## License
-GPLv2 License — see [LICENSE](LICENSE). Originally authored by Andriy Lesyuk (v0.1.1).
+GPLv2 License — see [LICENSE](LICENSE).
+
+- Copyright (C) Andriy Lesyuk (original plugin, v0.1.1)
+- Copyright (C) 2026 Arean Narrayan (Redmine 6+/7+ upgrade & maintenance, v0.2.0+)
 
 ## Changelog
 See [CHANGELOG.md](CHANGELOG.md).

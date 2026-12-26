@@ -28,10 +28,10 @@ end
 
 Redmine::Plugin.register :download do
     name 'Download button'
-    author 'Andriy Lesyuk'
-    author_url 'http://www.andriylesyuk.com/'
+    author 'Arean Narrayan (originally by Andriy Lesyuk)'
+    author_url 'https://github.com/Arean82'
     description 'Adds Download button to projects.'
-    url 'http://projects.andriylesyuk.com/projects/download-button'
+    url 'https://github.com/Arean82/Download_Button_Redmine'
     version '0.2.0'
     requires_redmine version_or_higher: '6.0.0'
 
