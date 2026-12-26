@@ -1,0 +1,73 @@
+require 'redmine'
+
+require_relative 'lib/download_hook'
+require_relative 'lib/download_versions_controller_patch'
+require_relative 'lib/download_files_controller_patch'
+require_relative 'lib/download_attachments_controller_patch'
+require_relative 'lib/download_projects_helper_patch'
+
+Rails.logger.info 'Starting Download Plugin for Redmine'
+
+Rails.configuration.to_prepare do
+    unless ActionView::Base.included_modules.include?(DownloadHelper)
+        ActionView::Base.include(DownloadHelper)
+    end
+    unless VersionsController.included_modules.include?(DownloadVersionsControllerPatch)
+        VersionsController.prepend(DownloadVersionsControllerPatch)
+    end
+    unless FilesController.included_modules.include?(DownloadFilesControllerPatch)
+        FilesController.prepend(DownloadFilesControllerPatch)
+    end
+    unless AttachmentsController.included_modules.include?(DownloadAttachmentsControllerPatch)
+        AttachmentsController.prepend(DownloadAttachmentsControllerPatch)
+    end
+    unless ProjectsHelper.included_modules.include?(DownloadProjectsHelperPatch)
+        ProjectsHelper.prepend(DownloadProjectsHelperPatch)
+    end
+end
+
+Redmine::Plugin.register :download do
+    name 'Download button'
+    author 'Andriy Lesyuk'
+    author_url 'http://www.andriylesyuk.com/'
+    description 'Adds Download button to projects.'
+    url 'http://projects.andriylesyuk.com/projects/download-button'
+    version '0.2.0'
+    requires_redmine version_or_higher: '6.0.0'
+
+    permission :manage_download_button, { projects: :settings, download: :edit }, require: :member
+end
+
+Redmine::WikiFormatting::Macros.register do
+    desc 'Inserts Download button in Wiki page.'
+    macro :download do |page, args|
+        button = ''
+
+        options = {}
+        args.each do |arg|
+            if arg.include?('=')
+                key, value = arg.split('=', 2)
+                options[key.downcase.to_sym] = value
+            end
+        end
+
+        if options[:project]
+            project = Project.find_by(identifier: options[:project])
+        elsif page.respond_to?(:project)
+            project = page.project
+        end
+
+        if project && project.versions.any?
+            download = DownloadButton.from_options(project, options)
+            if download && !download.disabled?
+                latest = latest_version(project)
+                if latest && download.version && latest.id != download.version.id
+                    options[:class] = 'old-version'
+                end
+                button = download_button(project, download, options)
+            end
+        end
+
+        button
+    end
+end

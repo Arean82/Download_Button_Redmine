@@ -1,0 +1,17 @@
+<% if project.present? && params[:controller] == 'files' && params[:action] == 'new' %>
+  <% download = DownloadButton.find_by(project_id: project.id) %>
+  <% unless download && download.disabled? %>
+    <p id="download-button-warning" class="warning">
+      <% if project.versions.empty? %>
+        <%=l(:warning_no_file_for_download_button)%>: <b><%=l(:warning_no_project_version_found)%></b>
+      <% elsif project.versions.select{ |version| version.closed? }.empty? %>
+        <%=l(:warning_no_file_for_download_button)%>: <b><%=l(:warning_no_closed_version_found)%></b>
+      <% else %>
+        <%=l(:notice_file_should_be_added_to_closed_version)%>
+      <% end %>
+    </p>
+    <%= javascript_tag do %>
+      $('#download-button-warning').prev().before($('#download-button-warning').remove());
+    <% end %>
+  <% end %>
+<% end %>
