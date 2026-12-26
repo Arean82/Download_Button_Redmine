@@ -46,7 +46,6 @@ jobs:
             adapter: sqlite3
             database: db/test.sqlite3
           EOF
-          echo "gem 'rubyzip'" >> Gemfile.local
           bundle install --jobs 4 --retry 3
           bundle exec rake db:migrate
           bundle exec rake redmine:plugins:migrate
@@ -98,7 +97,6 @@ jobs:
             password: password
             encoding: utf8
           EOF
-          echo "gem 'rubyzip'" >> Gemfile.local
           bundle install --jobs 4 --retry 3
           bundle exec rake db:migrate
           bundle exec rake redmine:plugins:migrate
@@ -149,7 +147,6 @@ jobs:
             password: password
             encoding: utf8mb4
           EOF
-          echo "gem 'rubyzip'" >> Gemfile.local
           bundle install --jobs 4 --retry 3
           bundle exec rake db:migrate
           bundle exec rake redmine:plugins:migrate
