@@ -15,7 +15,7 @@
     </span>
   </a>
 <% else %>
-  <div class="download-btn-wrapper download-theme-<%= h(theme_mode) %>"<%= " style=\"#{h(float_style)}\"".html_safe if float_style.present? %>>
+  <div class="download-btn-wrapper download-theme-<%= h(theme_mode) %> download-variant-<%= h(button_style) %>"<%= " style=\"#{h(float_style)}\"".html_safe if float_style.present? %>>
     <a href="<%= h(link) %>" class="download-btn-modern <%= h(style) %>">
       <svg class="download-btn-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>

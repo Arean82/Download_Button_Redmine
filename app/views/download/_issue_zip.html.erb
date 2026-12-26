@@ -13,9 +13,17 @@
       <%= link_to image_tag(image_map[zip_style],
                             plugin: 'download',
                             alt: "Download all attachments as ZIP (#{@issue.attachments.size})",
-                            style: 'max-height: 40px; border-radius: 6px; vertical-align: middle;'),
+                            style: 'max-height: 48px; border-radius: 6px; vertical-align: middle;'),
                   download_issue_attachments_path(@issue),
                   title: "Download all #{@issue.attachments.size} attachments as ZIP" %>
+    <% elsif zip_style == 'modern_red' %>
+      <%= link_to "Download All ZIP (#{@issue.attachments.size})",
+                  download_issue_attachments_path(@issue),
+                  style: 'display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; background: #b32024; color: #fff !important; border-radius: 6px; font-weight: 600; font-size: 13px; text-decoration: none;' %>
+    <% elsif zip_style == 'modern_outline' %>
+      <%= link_to "Download All ZIP (#{@issue.attachments.size})",
+                  download_issue_attachments_path(@issue),
+                  style: 'display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: transparent; color: #2c5282 !important; border: 2px solid #2c5282; border-radius: 6px; font-weight: 600; font-size: 13px; text-decoration: none;' %>
     <% else %>
       <%= link_to "Download all attachments as ZIP (#{@issue.attachments.size})",
                   download_issue_attachments_path(@issue),

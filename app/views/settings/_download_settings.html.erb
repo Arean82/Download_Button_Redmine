@@ -1,102 +1,280 @@
-<div class="box tabular settings">
-  <p>
-    <label for="settings_global_enabled"><%= l(:setting_global_enabled, default: 'Enable download button globally') %></label>
-    <%= hidden_field_tag 'settings[global_enabled]', '0' %>
-    <%= check_box_tag 'settings[global_enabled]', '1', @settings['global_enabled'].to_s != '0', id: 'settings_global_enabled' %>
-  </p>
+<style>
+  .tabular .dl-settings label,
+  .dl-settings label {
+    float: none !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    text-align: left !important;
+    font-weight: normal !important;
+  }
+  .tabular .dl-settings p,
+  .dl-settings p {
+    padding-left: 0 !important;
+  }
+  .dl-settings {
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dl-card {
+    background: var(--color-background, #ffffff);
+    border: 1px solid #d0d7de;
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .dl-card h3 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eaeef2;
+    font-size: 14px;
+    font-weight: 600;
+    color: #24292f;
+  }
+  .dl-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .dl-row:last-child {
+    margin-bottom: 0;
+  }
+  .dl-row-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #24292f;
+  }
+  .dl-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+  }
+  .dl-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    margin: 0;
+  }
+  .dl-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .dl-preview-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 12px;
+    border: 2px solid #d0d7de;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #fafbfc;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    margin: 0;
+    min-height: 112px;
+  }
+  .dl-preview-card:hover {
+    border-color: #8c959f;
+    background: #f3f4f6;
+  }
+  .dl-preview-card:has(input:checked) {
+    border-color: #0969da;
+    background: #f0f7ff;
+  }
+  .dl-preview-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #57606a;
+  }
+  .dl-sample-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .dl-sample-img {
+    height: 44px;
+    width: auto;
+    max-width: 100%;
+    border-radius: 6px;
+    display: block;
+  }
+</style>
 
-  <p>
-    <label for="settings_default_label"><%= l(:setting_default_label, default: 'Default button label') %></label>
-    <%= text_field_tag 'settings[default_label]', @settings['default_label'].presence || 'Download', size: 30, id: 'settings_default_label' %>
-  </p>
+<div class="dl-settings">
+  <div class="dl-card">
+    <h3>General</h3>
+    <div class="dl-row">
+      <div class="dl-row-label">Enable globally</div>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[global_enabled]', '0' %>
+        <%= check_box_tag 'settings[global_enabled]', '1', @settings['global_enabled'].to_s != '0', id: 'settings_global_enabled' %>
+        <span>Show download button across all projects</span>
+      </label>
+    </div>
+    <div class="dl-row">
+      <label class="dl-row-label" for="settings_default_label">Default button label</label>
+      <div>
+        <%= text_field_tag 'settings[default_label]', @settings['default_label'].presence || 'Download', size: 30, id: 'settings_default_label' %>
+      </div>
+    </div>
+    <div class="dl-row">
+      <label class="dl-row-label" for="settings_theme_mode">Theme mode</label>
+      <div>
+        <%= select_tag 'settings[theme_mode]',
+                       options_for_select([
+                         ['Auto (Follow System)', 'auto'],
+                         ['Light', 'light'],
+                         ['Dark', 'dark']
+                       ], @settings['theme_mode'].presence || 'auto'),
+                       id: 'settings_theme_mode' %>
+      </div>
+    </div>
+  </div>
 
-  <p>
-    <label for="settings_button_style"><%= l(:setting_button_style, default: 'Button style') %></label>
-    <%= select_tag 'settings[button_style]',
-                   options_for_select([
-                     ['Modern (CSS/SVG)', 'modern'],
-                     ['Classic (legacy image)', 'classic']
-                   ], @settings['button_style'].presence || 'modern'),
-                   id: 'settings_button_style' %>
-  </p>
+  <div class="dl-card">
+    <h3>Download Button Style</h3>
+    <% current_btn_style = @settings['button_style'].presence || 'modern' %>
+    <% btn_label = @settings['default_label'].presence || 'Download' %>
+    <div class="dl-preview-grid">
+      <% [
+        ['modern',         'Modern Green',   'background: #1f7a3e; color: #fff; border: 1px solid transparent;'],
+        ['modern_blue',    'Modern Blue',    'background: #2c5282; color: #fff; border: 1px solid transparent;'],
+        ['modern_dark',    'Modern Dark',    'background: #1f242c; color: #fff; border: 1px solid #3b434f;'],
+        ['modern_red',     'Modern Red',     'background: #b32024; color: #fff; border: 1px solid transparent;'],
+        ['modern_outline', 'Modern Outline', 'background: transparent; color: #1f7a3e; border: 2px solid #1f7a3e;']
+      ].each do |value, title, inline_css| %>
+        <label class="dl-preview-card">
+          <%= radio_button_tag 'settings[button_style]', value, current_btn_style == value %>
+          <span class="dl-sample-btn" style="<%= inline_css %>">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span style="display: flex; flex-direction: column; text-align: left;">
+              <span style="font-size: 14px;"><%= btn_label %></span>
+              <span style="font-size: 11px; font-weight: 400; opacity: 0.9;">Project 1.0.0</span>
+            </span>
+          </span>
+          <span class="dl-preview-title"><%= title %></span>
+        </label>
+      <% end %>
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[button_style]', 'classic', current_btn_style == 'classic' %>
+        <%= image_tag 'button.png', plugin: 'download', alt: 'Classic Download button', class: 'dl-sample-img' %>
+        <span class="dl-preview-title">Classic (legacy)</span>
+      </label>
+    </div>
+  </div>
 
-  <p>
-    <label for="settings_theme_mode"><%= l(:setting_theme_mode, default: 'Theme mode') %></label>
-    <%= select_tag 'settings[theme_mode]',
-                   options_for_select([
-                     ['Auto (Follow System)', 'auto'],
-                     ['Light', 'light'],
-                     ['Dark', 'dark']
-                   ], @settings['theme_mode'].presence || 'auto'),
-                   id: 'settings_theme_mode' %>
-  </p>
+  <div class="dl-card">
+    <h3>Show Button in Sidebar On</h3>
+    <div class="dl-check-grid">
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_on_overview]', '0' %>
+        <%= check_box_tag 'settings[show_on_overview]', '1', @settings['show_on_overview'].to_s != '0', id: 'settings_show_on_overview' %>
+        <span>Overview</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_on_activity]', '0' %>
+        <%= check_box_tag 'settings[show_on_activity]', '1', @settings['show_on_activity'].to_s != '0', id: 'settings_show_on_activity' %>
+        <span>Activity</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_on_wiki]', '0' %>
+        <%= check_box_tag 'settings[show_on_wiki]', '1', @settings['show_on_wiki'].to_s != '0', id: 'settings_show_on_wiki' %>
+        <span>Wiki</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_on_versions]', '0' %>
+        <%= check_box_tag 'settings[show_on_versions]', '1', @settings['show_on_versions'].to_s != '0', id: 'settings_show_on_versions' %>
+        <span>Versions / Roadmap</span>
+      </label>
+    </div>
+  </div>
 
-  <fieldset class="box tabular">
-    <legend><%= l(:label_display_pages, default: 'Show button in sidebar on') %></legend>
-    <p>
-      <label for="settings_show_on_overview">Overview</label>
-      <%= hidden_field_tag 'settings[show_on_overview]', '0' %>
-      <%= check_box_tag 'settings[show_on_overview]', '1', @settings['show_on_overview'].to_s != '0', id: 'settings_show_on_overview' %>
-    </p>
-    <p>
-      <label for="settings_show_on_activity">Activity</label>
-      <%= hidden_field_tag 'settings[show_on_activity]', '0' %>
-      <%= check_box_tag 'settings[show_on_activity]', '1', @settings['show_on_activity'].to_s != '0', id: 'settings_show_on_activity' %>
-    </p>
-    <p>
-      <label for="settings_show_on_wiki">Wiki</label>
-      <%= hidden_field_tag 'settings[show_on_wiki]', '0' %>
-      <%= check_box_tag 'settings[show_on_wiki]', '1', @settings['show_on_wiki'].to_s != '0', id: 'settings_show_on_wiki' %>
-    </p>
-    <p>
-      <label for="settings_show_on_versions">Versions / Roadmap</label>
-      <%= hidden_field_tag 'settings[show_on_versions]', '0' %>
-      <%= check_box_tag 'settings[show_on_versions]', '1', @settings['show_on_versions'].to_s != '0', id: 'settings_show_on_versions' %>
-    </p>
-  </fieldset>
+  <div class="dl-card">
+    <h3>Additional Features</h3>
+    <div class="dl-check-grid">
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_file_meta]', '0' %>
+        <%= check_box_tag 'settings[show_file_meta]', '1', @settings['show_file_meta'].to_s == '1', id: 'settings_show_file_meta' %>
+        <span>Show file size &amp; upload date</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_counter]', '0' %>
+        <%= check_box_tag 'settings[show_counter]', '1', @settings['show_counter'].to_s == '1', id: 'settings_show_counter' %>
+        <span>Show download counter</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_checksum]', '0' %>
+        <%= check_box_tag 'settings[show_checksum]', '1', @settings['show_checksum'].to_s == '1', id: 'settings_show_checksum' %>
+        <span>Show SHA256 checksum</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[show_releases_dropdown]', '0' %>
+        <%= check_box_tag 'settings[show_releases_dropdown]', '1', @settings['show_releases_dropdown'].to_s == '1', id: 'settings_show_releases_dropdown' %>
+        <span>Show previous releases dropdown</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[fallback_open_versions]', '0' %>
+        <%= check_box_tag 'settings[fallback_open_versions]', '1', @settings['fallback_open_versions'].to_s == '1', id: 'settings_fallback_open_versions' %>
+        <span>Fallback to open versions if no closed version exists</span>
+      </label>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[enable_issue_zip]', '0' %>
+        <%= check_box_tag 'settings[enable_issue_zip]', '1', @settings['enable_issue_zip'].to_s != '0', id: 'settings_enable_issue_zip' %>
+        <span>Enable "Download all attachments as ZIP" on issues</span>
+      </label>
+    </div>
+  </div>
 
-  <fieldset class="box tabular">
-    <legend><%= l(:label_extra_features, default: 'Additional features') %></legend>
-    <p>
-      <label for="settings_show_file_meta">Show file size &amp; upload date</label>
-      <%= hidden_field_tag 'settings[show_file_meta]', '0' %>
-      <%= check_box_tag 'settings[show_file_meta]', '1', @settings['show_file_meta'].to_s == '1', id: 'settings_show_file_meta' %>
-    </p>
-    <p>
-      <label for="settings_show_counter">Show download counter</label>
-      <%= hidden_field_tag 'settings[show_counter]', '0' %>
-      <%= check_box_tag 'settings[show_counter]', '1', @settings['show_counter'].to_s == '1', id: 'settings_show_counter' %>
-    </p>
-    <p>
-      <label for="settings_show_checksum">Show SHA256 checksum</label>
-      <%= hidden_field_tag 'settings[show_checksum]', '0' %>
-      <%= check_box_tag 'settings[show_checksum]', '1', @settings['show_checksum'].to_s == '1', id: 'settings_show_checksum' %>
-    </p>
-    <p>
-      <label for="settings_show_releases_dropdown">Show previous releases dropdown</label>
-      <%= hidden_field_tag 'settings[show_releases_dropdown]', '0' %>
-      <%= check_box_tag 'settings[show_releases_dropdown]', '1', @settings['show_releases_dropdown'].to_s == '1', id: 'settings_show_releases_dropdown' %>
-    </p>
-    <p>
-      <label for="settings_fallback_open_versions">Fallback to open versions if no closed version exists</label>
-      <%= hidden_field_tag 'settings[fallback_open_versions]', '0' %>
-      <%= check_box_tag 'settings[fallback_open_versions]', '1', @settings['fallback_open_versions'].to_s == '1', id: 'settings_fallback_open_versions' %>
-    </p>
-    <p>
-      <label for="settings_enable_issue_zip">Enable "Download all attachments as ZIP" on issues</label>
-      <%= hidden_field_tag 'settings[enable_issue_zip]', '0' %>
-      <%= check_box_tag 'settings[enable_issue_zip]', '1', @settings['enable_issue_zip'].to_s != '0', id: 'settings_enable_issue_zip' %>
-    </p>
-    <p>
-      <label for="settings_issue_zip_style">Issue ZIP button style</label>
-      <%= select_tag 'settings[issue_zip_style]',
-                     options_for_select([
-                       ['Image: Green (Download All as ZIP)', 'image_green'],
-                       ['Image: Blue (Download ZIP)', 'image_blue'],
-                       ['Image: Dark (Download All (ZIP))', 'image_dark'],
-                       ['Text link', 'text']
-                     ], @settings['issue_zip_style'].presence || 'image_green'),
-                     id: 'settings_issue_zip_style' %>
-    </p>
-  </fieldset>
+  <div class="dl-card">
+    <h3>Issue ZIP Button Style</h3>
+    <% current_zip_style = @settings['issue_zip_style'].presence || 'image_green' %>
+    <div class="dl-preview-grid">
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[issue_zip_style]', 'image_green', current_zip_style == 'image_green' %>
+        <%= image_tag 'zip_btn_green.jpg', plugin: 'download', alt: 'Green ZIP button', class: 'dl-sample-img' %>
+        <span class="dl-preview-title">Image: Green</span>
+      </label>
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[issue_zip_style]', 'image_blue', current_zip_style == 'image_blue' %>
+        <%= image_tag 'zip_btn_blue.jpg', plugin: 'download', alt: 'Blue ZIP button', class: 'dl-sample-img' %>
+        <span class="dl-preview-title">Image: Blue</span>
+      </label>
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[issue_zip_style]', 'image_dark', current_zip_style == 'image_dark' %>
+        <%= image_tag 'zip_btn_dark.jpg', plugin: 'download', alt: 'Dark ZIP button', class: 'dl-sample-img' %>
+        <span class="dl-preview-title">Image: Dark</span>
+      </label>
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[issue_zip_style]', 'modern_red', current_zip_style == 'modern_red' %>
+        <span class="dl-sample-btn" style="background: #b32024; color: #fff; font-size: 13px;">Download All ZIP</span>
+        <span class="dl-preview-title">Modern Red</span>
+      </label>
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[issue_zip_style]', 'modern_outline', current_zip_style == 'modern_outline' %>
+        <span class="dl-sample-btn" style="background: transparent; color: #2c5282; border: 2px solid #2c5282; font-size: 13px;">Download All ZIP</span>
+        <span class="dl-preview-title">Modern Outline</span>
+      </label>
+      <label class="dl-preview-card">
+        <%= radio_button_tag 'settings[issue_zip_style]', 'text', current_zip_style == 'text' %>
+        <span class="icon icon-download" style="line-height: 44px;">Download all as ZIP</span>
+        <span class="dl-preview-title">Text link</span>
+      </label>
+    </div>
+  </div>
 </div>

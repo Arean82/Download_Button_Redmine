@@ -156,3 +156,33 @@ a.download .version {
   border: 1px solid var(--dl-border);
   border-radius: 4px;
 }
+
+/* Additional Download button variants (v0.2.0) */
+.download-btn-wrapper.download-variant-modern_blue {
+  --dl-bg: #2c5282;
+  --dl-bg-hover: #234269;
+  --dl-fg: #ffffff;
+}
+.download-btn-wrapper.download-variant-modern_dark {
+  --dl-bg: #1f242c;
+  --dl-bg-hover: #2d3440;
+  --dl-fg: #ffffff;
+}
+.download-btn-wrapper.download-variant-modern_dark .download-btn-modern {
+  border: 1px solid #3b434f;
+}
+.download-btn-wrapper.download-variant-modern_red {
+  --dl-bg: #b32024;
+  --dl-bg-hover: #8f1a1d;
+  --dl-fg: #ffffff;
+}
+.download-btn-wrapper.download-variant-modern_outline .download-btn-modern {
+  background: transparent;
+  color: #1f7a3e !important;
+  border: 2px solid #1f7a3e;
+  box-shadow: none;
+}
+.download-btn-wrapper.download-variant-modern_outline .download-btn-modern:hover {
+  background: rgba(31, 122, 62, 0.08);
+  color: #196432 !important;
+}

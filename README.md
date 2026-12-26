@@ -46,7 +46,7 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 Go to **Administration > Plugins > Download button > Configure**:
 - **Enable download button globally**: Turn the button on/off across all projects
 - **Default button label**: Fallback label when a project does not set a custom one
-- **Button style**: `Modern (CSS/SVG)` or `Classic (legacy image)`
+- **Button style**: Visual 3×2 selector with 6 options — `Modern Green`, `Modern Blue`, `Modern Dark`, `Modern Red`, `Modern Outline`, or `Classic (legacy)`
 - **Theme mode**: `Auto (Follow System)`, `Light`, or `Dark`
 - **Show button in sidebar on**: Toggle Overview, Activity, Wiki, and Versions / Roadmap
 - **Additional features**:
@@ -56,7 +56,7 @@ Go to **Administration > Plugins > Download button > Configure**:
   - Show previous releases dropdown
   - Fallback to open versions if no closed version exists
   - Enable **"Download all attachments as ZIP"** on issues
-  - **Issue ZIP button style**: `Image: Green`, `Image: Blue`, `Image: Dark`, or `Text link`
+  - **Issue ZIP button style**: Visual 3×2 selector with 6 options — `Image: Green`, `Image: Blue`, `Image: Dark`, `Modern Red`, `Modern Outline`, or `Text link`
 
 ### Per-Project Settings
 1. **Grant Permission**: Go to **Administration > Roles and permissions**, pick a role (e.g. *Manager*), check **Manage download button** under **Project**, and click **Save**.
