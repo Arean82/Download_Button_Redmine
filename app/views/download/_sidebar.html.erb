@@ -1,4 +1,4 @@
-<% settings = download_settings %>
+<% settings = Setting.respond_to?(:plugin_download) && Setting.plugin_download.is_a?(Hash) ? Setting.plugin_download : {} %>
 <% if settings['global_enabled'].to_s != '0' && project.present? && project.versions.any? %>
   <% download = DownloadButton.find_by(project_id: project.id) %>
   <% unless download && download.disabled? %>
