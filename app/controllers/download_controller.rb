@@ -3,6 +3,7 @@ require 'zip'
 class DownloadController < ApplicationController
     before_action :find_project, :find_download_button, only: [:edit]
     before_action :find_issue_for_zip, only: [:issue_attachments]
+    accept_api_auth :edit, :issue_attachments
 
     def edit
         if request.post?
@@ -16,6 +17,20 @@ class DownloadController < ApplicationController
             else
                 @download = DownloadButton.new(download_params.merge(project: @project))
                 @download.save
+            end
+        end
+
+        respond_to do |format|
+            format.js
+            format.html { redirect_to settings_project_path(@project, tab: 'download') }
+            format.api do
+                if @download && @download.errors.any?
+                    render_validation_errors(@download)
+                else
+                    render json: {
+                      download_button: @download ? @download.as_json(only: [:id, :project_id, :disabled, :label, :package, :include_version, :file_id, :url]) : nil
+                    }
+                end
             end
         end
     end

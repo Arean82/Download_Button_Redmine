@@ -13,6 +13,7 @@ This release modernizes the legacy **Download Button** plugin (v0.1.1) for **Red
 - Renamed plugin ID/folder to `download_button` with an idempotent migration.
 - Modernized settings page with dark-mode CSS variables, 6+6 visual 3×2 button selectors, and live theme preview.
 - Removed obsolete ChiliProject, Redmine 1.x, and Prototype.js code and legacy assets.
+- Added Redmine REST API support (`accept_api_auth` on `POST /projects/:id/download.json` and `GET /issues/:id/download_attachments`).
 - Added unit/functional tests, GitHub Actions CI, and complete project documentation.
 
 ### Upgrade Instructions

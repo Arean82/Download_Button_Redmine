@@ -90,7 +90,9 @@ Go to **Administration > Plugins > Download button > Configure**:
 
 ## Development
 - Model: `app/models/download_button.rb`
-- Controller: `app/controllers/download_controller.rb`
+- Controller: `app/controllers/download_controller.rb` (supports HTML, JS, and Redmine API key auth)
+  - `POST /projects/:id/download.json` — update project download button settings
+  - `GET /issues/:id/download_attachments` — download all visible issue attachments as ZIP
 - Helper: `app/helpers/download_helper.rb`
 - Hook & patches: `lib/download_hook.rb`, `lib/download_projects_helper_patch.rb`, `lib/download_attachments_controller_patch.rb`, `lib/download_versions_controller_patch.rb`, `lib/download_files_controller_patch.rb`
 - Migration: `db/migrate/001_create_download_buttons.rb`
