@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 - Full Redmine 6.0+ and 7.0+ compatibility (`requires_redmine version_or_higher: '6.0.0'`).
+- Added **Disable per-project settings** global option (`disable_project_settings`) to hide **Project > Settings > Download**, ignore per-project overrides, and enforce global settings only.
 - Global Plugin Settings page (`Administration > Plugins > Download button > Configure`) with global enable/disable, default label, button style, theme mode, and page toggles.
 - Modern CSS/SVG download button with CSS variables and `Auto` / `Light` / `Dark` theme support.
 - Optional file size, upload date, download counter, SHA256 checksum, previous releases dropdown, and open-version fallback.

@@ -45,6 +45,7 @@ Adds a prominent, configurable **Download** button to Redmine project sidebars, 
 ### Global Plugin Settings
 Go to **Administration > Plugins > Download button > Configure**:
 - **Enable download button globally**: Turn the button on/off across all projects
+- **Disable per-project settings**: Hide **Project > Settings > Download**, ignore per-project overrides, and enforce global settings only
 - **Default button label**: Fallback label when a project does not set a custom one
 - **Button style**: Visual 3×2 selector with 6 options — `Modern Green`, `Modern Blue`, `Modern Dark`, `Modern Red`, `Modern Outline`, or `Classic (legacy)`
 - **Theme mode**: `Auto (Follow System)`, `Light`, or `Dark`

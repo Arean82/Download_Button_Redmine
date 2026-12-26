@@ -6,6 +6,9 @@ class DownloadController < ApplicationController
     accept_api_auth :edit, :issue_attachments
 
     def edit
+        settings = Setting.respond_to?(:plugin_download_button) && Setting.plugin_download_button.is_a?(Hash) ? Setting.plugin_download_button : {}
+        return render_403 if settings['disable_project_settings'].to_s == '1'
+
         if request.post?
             if @download
                 if download_params[:file_id].to_i < 0 && download_params[:url].blank?

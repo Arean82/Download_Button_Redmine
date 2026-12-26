@@ -1,6 +1,6 @@
 <% settings = Setting.respond_to?(:plugin_download_button) && Setting.plugin_download_button.is_a?(Hash) ? Setting.plugin_download_button : {} %>
 <% if settings['global_enabled'].to_s != '0' && project.present? && project.versions.any? %>
-  <% download = DownloadButton.find_by(project_id: project.id) %>
+  <% download = settings['disable_project_settings'].to_s == '1' ? nil : DownloadButton.find_by(project_id: project.id) %>
   <% unless download && download.disabled? %>
     <% ctrl = controller.class.name %>
     <% if (ctrl == 'ProjectsController' && settings['show_on_overview'].to_s != '0') ||

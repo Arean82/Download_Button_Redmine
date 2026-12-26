@@ -10,6 +10,14 @@
       </label>
     </div>
     <div class="dl-row">
+      <div class="dl-row-label">Disable per-project settings</div>
+      <label class="dl-check-item">
+        <%= hidden_field_tag 'settings[disable_project_settings]', '0' %>
+        <%= check_box_tag 'settings[disable_project_settings]', '1', @settings['disable_project_settings'].to_s == '1', id: 'settings_disable_project_settings' %>
+        <span>Hide Project &gt; Settings &gt; Download and enforce global settings only</span>
+      </label>
+    </div>
+    <div class="dl-row">
       <label class="dl-row-label" for="settings_default_label">Default button label</label>
       <div>
         <%= text_field_tag 'settings[default_label]', @settings['default_label'].presence || 'Download', size: 30, id: 'settings_default_label' %>

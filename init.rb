@@ -36,8 +36,9 @@ Redmine::Plugin.register :download_button do
     requires_redmine version_or_higher: '6.0.0'
 
     settings default: {
-      'global_enabled'         => '1',
-      'default_label'          => 'Download',
+      'global_enabled'           => '1',
+      'disable_project_settings' => '0',
+      'default_label'            => 'Download',
       'button_style'           => 'modern',
       'theme_mode'             => 'auto',
       'show_on_overview'       => '1',
