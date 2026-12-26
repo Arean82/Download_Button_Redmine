@@ -6,7 +6,7 @@
 
 Adds a prominent, configurable **Download** button to Redmine project sidebars, project settings, and Wiki pages so users can grab the latest release in one click.
 
-> **Note:** This is an upgraded, Redmine 6+/7+ compatible fork of the legacy [Download button](http://projects.andriylesyuk.com/projects/download-button) plugin (v0.1.1) originally authored by **Andriy Lesyuk** under the GPLv2 license.
+> **Note:** This is an upgraded, Redmine 6+/7+ compatible fork of the legacy [Download button](http://subversion.andriylesyuk.com/download-button/) plugin (v0.1.1) originally authored by **Andriy Lesyuk** under the GPLv2 license.
 
 ## Requirements
 - Redmine **6.0 or newer** (tested on Redmine 7.0.3 / Rails 7.2+)
@@ -98,4 +98,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 See [SECURITY.md](SECURITY.md).
 
 ## Author
-Arean Narrayan ([@Arean82](https://github.com/Arean82))
+- **Original author (v0.1.1):** Andriy Lesyuk ([source](http://subversion.andriylesyuk.com/download-button/))
+- **Redmine 6+/7+ upgrade & maintenance:** Arean Narrayan ([@Arean82](https://github.com/Arean82))
